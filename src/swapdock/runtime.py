@@ -6,6 +6,8 @@ from pathlib import Path
 import sqlite3
 import uuid
 
+from .relay import plan_route
+
 
 def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
@@ -51,6 +53,10 @@ CREATE INDEX IF NOT EXISTS publication_lookup
     ON publications(channel, effective DESC, sequence DESC);
 CREATE TABLE IF NOT EXISTS decisions (
     id TEXT PRIMARY KEY, observed TEXT NOT NULL, payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS plans (
+    order_id TEXT PRIMARY KEY, request TEXT NOT NULL, fingerprint TEXT NOT NULL,
+    payload TEXT NOT NULL, observed TEXT NOT NULL
 );
 '''
 
@@ -246,12 +252,52 @@ class Registry:
                               'quarantined': len(json.loads(revision['rejected']))})
                 context[channel] = result
         decision = {'status': 'served', 'at': at, 'trace': trace, 'result': result}
+        if 'trip_km' in request:
+            plan = plan_route(context, request)
+            plan['versions'] = {step['channel']: step['revision'] for step in trace}
+            plan['fingerprint'] = digest([step['fingerprint'] for step in trace])
+            decision['relay'] = plan
         if retain:
             decision['receipt'] = uuid.uuid4().hex
             with self.write() as connection:
+                if 'relay' in decision:
+                    decision['relay'].update(self._store_plan(connection, dict(request, at=at), decision['relay']))
                 connection.execute('INSERT INTO decisions VALUES(?,?,?)',
                                    (decision['receipt'], utc_now(), canonical(decision)))
         return decision
+
+    def _store_plan(self, connection, request, plan):
+        order = plan['order']
+        record = canonical(plan)
+        request = canonical(request)
+        row = connection.execute('SELECT request, payload FROM plans WHERE order_id=?', (order,)).fetchone()
+        if row is None:
+            connection.execute('INSERT INTO plans VALUES(?,?,?,?,?)',
+                               (order, request, plan['fingerprint'], record, utc_now()))
+            return {'issued': 'issued'}
+        if row['request'] == request and row['payload'] == record:
+            return {'issued': 'reused'}
+        previous = json.loads(row['payload'])
+        connection.execute('UPDATE plans SET request=?,fingerprint=?,payload=?,observed=? WHERE order_id=?',
+                           (request, plan['fingerprint'], record, utc_now(), order))
+        return {'issued': 'replaced', 'superseded': previous.get('fingerprint')}
+
+    def plan_status(self, order):
+        if not isinstance(order, str) or not order.strip():
+            raise ValueError('order must be nonempty text')
+        with closing(self.connect()) as connection:
+            row = connection.execute(
+                'SELECT payload FROM plans WHERE order_id=?', (order.strip(),),
+            ).fetchone()
+            if row is None:
+                raise Missing('plan is unavailable')
+            heads = {}
+            for channel in self.stages:
+                current = self.current(connection, channel)
+                heads[channel] = current['revision'] if current else None
+        plan = json.loads(row['payload'])
+        status = 'valid' if plan.get('versions') == heads else 'invalidated'
+        return {'order': order.strip(), 'status': status, 'plan': plan}
 
     def receipt(self, identifier):
         with closing(self.connect()) as connection:

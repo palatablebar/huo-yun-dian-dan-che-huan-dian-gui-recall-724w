@@ -16,6 +16,17 @@
     "partner": "cargo-club",
     "at": "2026-12-01T08:00:00Z"
   },
+  "trip": {
+    "route": "river-east",
+    "mileage": 12,
+    "battery": "gen4",
+    "range_km": 6,
+    "partner": "cargo-club",
+    "order": "demo-order",
+    "trip_km": 8,
+    "pack_range_km": 10,
+    "at": "2026-12-01T08:00:00Z"
+  },
   "channels": {
     "route_corridor": [
       {

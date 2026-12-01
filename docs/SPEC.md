@@ -28,3 +28,16 @@
 `status=served` 表示已完成裁决。业务空集仍返回一份回执。`result.items` 为按业务顺序选出的对象，`result.reasons` 逐项说明排除或降级。缺失生效版本时返回 `unavailable`，写入遇到过期的 `expected` 返回 HTTP 409。
 
 样例中混入缺字段、空区间和同 ID 上下游冲突。查询使用干净的有效行，隔离内容可通过来源历史回查。
+
+## 全程接续方案（relay）
+
+请求携带 `trip_km`（配送单剩余里程）时进入全程接续规划，此时 `order`（配送单号）与 `pack_range_km`（满电兼容电池标称续航）为必填，建议固定 `at` 以便复核。搜索窗口由 `range_km` 扩大为 `trip_km`，沿途柜只要处在里程走廊内都会进入候选（`swap_detour.pool`，不受 `limit` 展示限额影响），首段是否在当前续航内、后续每段是否接得上由规划器逐段核验。
+
+回执增加 `relay` 块：
+
+- `segments` 逐段给出换电柜、入口、`ride_km`（本段骑行里程）、`range_after_km`（换完还能跑多远，按柜内最佳兼容电池电量折算）与 `position_km`。
+- 规划按位置动态规划，目标依次是总绕行最小、换电次数最少；只取最近的柜可能接不上下一段，能接上的柜可能要多绕几公里，规划器会全局取舍。
+- 任何一段接不上时 `status=incomplete`，方案不算完成：给出已能接续的分段和 `gap`（停滞里程、终点、缺口里程）。`status=complete` 时给出 `arrival`（末段里程与到达剩余续航）。
+- `versions`/`fingerprint` 记录方案所依据的各来源版本与指纹。
+
+方案按 `order` 持久化，同一单重跑结果一致时标记 `issued=reused`，不会重复追加柜；上游任一来源发布新版本后，已发出的方案即失效（`GET /api/plans/{order}` 或 CLI `plan <订单号>` 返回 `status=invalidated`），按新数据重跑同一单会以 `issued=replaced` 替换旧方案并记录 `superseded` 指纹。每单只保留最新一份方案。

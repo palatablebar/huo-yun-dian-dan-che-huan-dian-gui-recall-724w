@@ -29,6 +29,12 @@ def count(request, name, default=None, *, lower=0, upper=1000000):
     return value
 
 
+def search_window(request):
+    if 'trip_km' in request:
+        return number(request, 'trip_km', upper=1000)
+    return number(request, 'range_km', upper=250)
+
+
 def strings(request, name, default=()):
     value = request.get(name, default)
     if not isinstance(value, (list, tuple)) or len(value) > 100 or any(

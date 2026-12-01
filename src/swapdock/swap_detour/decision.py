@@ -1,4 +1,4 @@
-from ..semantics import count, number, outcome
+from ..semantics import count, outcome, search_window
 
 
 def choose_routes(rows):
@@ -12,7 +12,7 @@ def choose_routes(rows):
 
 def evaluate(rows, request, upstream, at):
     supply = upstream['cabinet_shutdowns']
-    range_km = number(request, 'range_km', upper=250)
+    range_km = search_window(request)
     candidates = choose_routes(rows)
     limit = count(request, 'limit', 3, upper=10)
     reasons, choices = dict(supply['reasons']), []
@@ -26,5 +26,6 @@ def evaluate(rows, request, upstream, at):
             reasons[dock] = 'walk_up_outside_range'
             continue
         choices.append({'dock': dock, 'entrance': path['entrance'], 'km': round(distance, 2), 'charged_packs': supply['stock'][dock]})
+    pool = choices
     choices = choices[:limit]
-    return outcome([row['dock'] for row in choices], reasons=reasons, directions=choices)
+    return outcome([row['dock'] for row in choices], reasons=reasons, directions=choices, pool=pool)

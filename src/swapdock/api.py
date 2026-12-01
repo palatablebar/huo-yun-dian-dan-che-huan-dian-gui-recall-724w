@@ -81,3 +81,8 @@ def history(channel: str):
 @app.get('/api/receipts/{identifier}')
 def receipt(identifier: str):
     return store().receipt(identifier)
+
+
+@app.get('/api/plans/{order}')
+def plan(order: str):
+    return store().plan_status(order)

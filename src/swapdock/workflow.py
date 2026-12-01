@@ -39,9 +39,12 @@ def open_store(path=None):
 def summarize(result):
     if result['status'] != 'served':
         return result
-    return {'receipt': result.get('receipt'), 'result': result['result'],
-            'versions': {stage['channel']: stage['revision'] for stage in result['trace']},
-            'quarantined': {stage['channel']: stage['quarantined'] for stage in result['trace'] if stage['quarantined']}}
+    summary = {'receipt': result.get('receipt'), 'result': result['result'],
+               'versions': {stage['channel']: stage['revision'] for stage in result['trace']},
+               'quarantined': {stage['channel']: stage['quarantined'] for stage in result['trace'] if stage['quarantined']}}
+    if 'relay' in result:
+        summary['relay'] = result['relay']
+    return summary
 
 
 def demonstration():
@@ -60,6 +63,12 @@ def demonstration():
         if not isinstance(dirty_request, Mapping):
             raise ValueError('degraded fixture must be a request object')
         degraded = store.decide(dirty_request)
-        return {'service': TITLE, 'baseline': summarize(baseline), 'publication': update,
-                'changed': summarize(changed), 'rollback': reversal,
-                'restored': summarize(restored), 'degraded': summarize(degraded)}
+        report = {'service': TITLE, 'baseline': summarize(baseline), 'publication': update,
+                  'changed': summarize(changed), 'rollback': reversal,
+                  'restored': summarize(restored), 'degraded': summarize(degraded)}
+        trip = sample.get('trip')
+        if isinstance(trip, Mapping):
+            report['trip'] = {'baseline': summarize(store.decide(trip)),
+                              'changed': summarize(open_store(database).decide(dict(trip, at=change['after']))),
+                              'restored': summarize(open_store(database).decide(dict(trip, at=change['restored'])))}
+        return report

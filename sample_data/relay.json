@@ -1,0 +1,11 @@
+{
+  "route": "river-east",
+  "mileage": 12,
+  "battery": "gen4",
+  "range_km": 6,
+  "partner": "cargo-club",
+  "order": "order-0048",
+  "trip_km": 48,
+  "pack_range_km": 10,
+  "at": "2026-12-01T08:00:00Z"
+}

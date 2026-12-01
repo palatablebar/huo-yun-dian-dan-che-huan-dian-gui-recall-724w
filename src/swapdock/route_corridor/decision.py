@@ -1,4 +1,4 @@
-from ..semantics import number, outcome, text
+from ..semantics import number, outcome, search_window, text
 
 
 def drive_budget(record, mileage, distance, paid):
@@ -17,7 +17,7 @@ def drive_budget(record, mileage, distance, paid):
 def evaluate(rows, request, upstream, at):
     route = text(request, 'route')
     mileage = number(request, 'mileage', upper=1000)
-    distance = number(request, 'range_km', upper=250)
+    distance = search_window(request)
     paid = request.get('allow_toll', False) is True
     approach, reasons = {}, {}
     for row in rows:
@@ -27,8 +27,12 @@ def evaluate(rows, request, upstream, at):
         segment = row['segment']
         if issue:
             reasons[segment] = issue
-        else:
-            approach[segment] = min(approach.get(segment, cost), cost)
+        elif segment not in approach or cost < approach[segment][0]:
+            approach[segment] = (cost, row['start_km'], row['detour'])
     for segment in approach:
         reasons.pop(segment, None)
-    return outcome(sorted(approach), reasons=reasons, approach=approach, remaining=distance)
+    return outcome(sorted(approach), reasons=reasons,
+                   approach={segment: cost for segment, (cost, _, _) in approach.items()},
+                   remaining=distance,
+                   segment_km={segment: start for segment, (_, start, _) in approach.items()},
+                   segment_detour={segment: detour for segment, (_, _, detour) in approach.items()})

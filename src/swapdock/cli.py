@@ -32,6 +32,8 @@ def parser():
     history.add_argument('channel', choices=CHANNELS)
     receipt = commands.add_parser('receipt', help='read an existing decision receipt')
     receipt.add_argument('identifier')
+    plan = commands.add_parser('plan', help='read the stored relay plan for an order and check it against current sources')
+    plan.add_argument('order')
     return root
 
 
@@ -46,6 +48,8 @@ def execute(options):
         return {'channel': options.channel, 'publications': store.history(options.channel)}
     if options.command == 'receipt':
         return store.receipt(options.identifier)
+    if options.command == 'plan':
+        return store.plan_status(options.order)
     return getattr(store, options.command)(options.channel, object_file(options.input))
 
 
