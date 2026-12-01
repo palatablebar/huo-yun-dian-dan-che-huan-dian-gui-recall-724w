@@ -1,0 +1,16 @@
+{
+  "revision": "pier-pack-swap",
+  "effective": "2026-12-01T08:01:00Z",
+  "expected": "baseline",
+  "mode": "delta",
+  "rows": [
+    {
+      "id": "pier-gen4",
+      "dock": "pier-lane",
+      "family": "gen4",
+      "slots": 0,
+      "charge": 81,
+      "voltage": 48
+    }
+  ]
+}

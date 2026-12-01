@@ -1,0 +1,8 @@
+{
+  "route": "river-east",
+  "mileage": 12,
+  "battery": "gen4",
+  "range_km": 6,
+  "partner": "cargo-club",
+  "at": "2026-12-01T08:00:00Z"
+}

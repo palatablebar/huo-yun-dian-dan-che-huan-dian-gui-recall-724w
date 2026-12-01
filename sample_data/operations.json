@@ -1,0 +1,385 @@
+{
+  "effective": "2026-12-01T00:00:00Z",
+  "request": {
+    "route": "river-east",
+    "mileage": 12,
+    "battery": "gen4",
+    "range_km": 6,
+    "partner": "cargo-club",
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "degraded": {
+    "route": "river-east",
+    "mileage": 12,
+    "battery": "gen4",
+    "range_km": 0.5,
+    "partner": "cargo-club",
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "channels": {
+    "route_corridor": [
+      {
+        "id": "river-north",
+        "route": "river-east",
+        "segment": "quay",
+        "start_km": 12,
+        "stop_km": 16,
+        "toll": false,
+        "detour": 1
+      },
+      {
+        "id": "river-toll",
+        "route": "river-east",
+        "segment": "ring",
+        "start_km": 15,
+        "stop_km": 20,
+        "toll": true,
+        "detour": 1
+      },
+      {
+        "id": "river-west",
+        "route": "river-east",
+        "segment": "west",
+        "start_km": 4,
+        "stop_km": 11,
+        "toll": false,
+        "detour": 1
+      },
+      {
+        "id": "invalid-0",
+        "route": null,
+        "segment": "quay",
+        "start_km": 12,
+        "stop_km": 16,
+        "toll": false,
+        "detour": 1
+      },
+      {
+        "id": "expired-feed-0",
+        "route": "river-east",
+        "segment": "quay",
+        "start_km": 12,
+        "stop_km": 16,
+        "toll": false,
+        "detour": 1,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-0",
+        "route": "river-east",
+        "segment": "quay",
+        "start_km": 12,
+        "stop_km": 16,
+        "toll": false,
+        "detour": 1
+      },
+      {
+        "id": "ambiguous-0",
+        "route": "river-east",
+        "segment": "quay",
+        "start_km": 12,
+        "stop_km": 16,
+        "toll": false,
+        "detour": 1,
+        "operation": "remove"
+      }
+    ],
+    "dock_nearby": [
+      {
+        "id": "quay-entry",
+        "dock": "pier-lane",
+        "segment": "quay",
+        "spur": 0.8,
+        "stock": 3,
+        "verified": true
+      },
+      {
+        "id": "market-entry",
+        "dock": "fishmarket",
+        "segment": "quay",
+        "spur": 1.9,
+        "stock": 4,
+        "verified": true
+      },
+      {
+        "id": "invalid-1",
+        "dock": null,
+        "segment": "quay",
+        "spur": 0.8,
+        "stock": 3,
+        "verified": true
+      },
+      {
+        "id": "expired-feed-1",
+        "dock": "pier-lane",
+        "segment": "quay",
+        "spur": 0.8,
+        "stock": 3,
+        "verified": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-1",
+        "dock": "pier-lane",
+        "segment": "quay",
+        "spur": 0.8,
+        "stock": 3,
+        "verified": true
+      },
+      {
+        "id": "ambiguous-1",
+        "dock": "pier-lane",
+        "segment": "quay",
+        "spur": 0.8,
+        "stock": 3,
+        "verified": true,
+        "operation": "remove"
+      }
+    ],
+    "partner_network": [
+      {
+        "id": "pier-partner",
+        "dock": "pier-lane",
+        "network": "cargo-club",
+        "segment": "quay",
+        "offset": 0.8,
+        "rating": 7,
+        "contract": true
+      },
+      {
+        "id": "market-partner",
+        "dock": "fishmarket",
+        "network": "cargo-club",
+        "segment": "quay",
+        "offset": 1.9,
+        "rating": 9,
+        "contract": true
+      },
+      {
+        "id": "foreign",
+        "dock": "offroute",
+        "network": "cargo-club",
+        "segment": "west",
+        "offset": 2,
+        "rating": 99,
+        "contract": true
+      },
+      {
+        "id": "invalid-2",
+        "dock": null,
+        "network": "cargo-club",
+        "segment": "quay",
+        "offset": 0.8,
+        "rating": 7,
+        "contract": true
+      },
+      {
+        "id": "expired-feed-2",
+        "dock": "pier-lane",
+        "network": "cargo-club",
+        "segment": "quay",
+        "offset": 0.8,
+        "rating": 7,
+        "contract": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-2",
+        "dock": "pier-lane",
+        "network": "cargo-club",
+        "segment": "quay",
+        "offset": 0.8,
+        "rating": 7,
+        "contract": true
+      },
+      {
+        "id": "ambiguous-2",
+        "dock": "pier-lane",
+        "network": "cargo-club",
+        "segment": "quay",
+        "offset": 0.8,
+        "rating": 7,
+        "contract": true,
+        "operation": "remove"
+      }
+    ],
+    "battery_profiles": [
+      {
+        "id": "pier-gen4",
+        "dock": "pier-lane",
+        "family": "gen4",
+        "slots": 2,
+        "charge": 81,
+        "voltage": 48
+      },
+      {
+        "id": "market-gen3",
+        "dock": "fishmarket",
+        "family": "gen3",
+        "slots": 9,
+        "charge": 100,
+        "voltage": 36
+      },
+      {
+        "id": "market-gen4",
+        "dock": "fishmarket",
+        "family": "gen4",
+        "slots": 1,
+        "charge": 70,
+        "voltage": 48
+      },
+      {
+        "id": "invalid-3",
+        "dock": null,
+        "family": "gen4",
+        "slots": 2,
+        "charge": 81,
+        "voltage": 48
+      },
+      {
+        "id": "expired-feed-3",
+        "dock": "pier-lane",
+        "family": "gen4",
+        "slots": 2,
+        "charge": 81,
+        "voltage": 48,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-3",
+        "dock": "pier-lane",
+        "family": "gen4",
+        "slots": 2,
+        "charge": 81,
+        "voltage": 48
+      },
+      {
+        "id": "ambiguous-3",
+        "dock": "pier-lane",
+        "family": "gen4",
+        "slots": 2,
+        "charge": 81,
+        "voltage": 48,
+        "operation": "remove"
+      }
+    ],
+    "cabinet_shutdowns": [
+      {
+        "id": "pier-state",
+        "dock": "pier-lane",
+        "operating": true,
+        "checked": "2026-12-01T07:50:00Z"
+      },
+      {
+        "id": "market-state",
+        "dock": "fishmarket",
+        "operating": true,
+        "checked": "2026-12-01T07:50:00Z"
+      },
+      {
+        "id": "invalid-4",
+        "dock": null,
+        "operating": true,
+        "checked": "2026-12-01T07:50:00Z"
+      },
+      {
+        "id": "expired-feed-4",
+        "dock": "pier-lane",
+        "operating": true,
+        "checked": "2026-12-01T07:50:00Z",
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-4",
+        "dock": "pier-lane",
+        "operating": true,
+        "checked": "2026-12-01T07:50:00Z"
+      },
+      {
+        "id": "ambiguous-4",
+        "dock": "pier-lane",
+        "operating": true,
+        "checked": "2026-12-01T07:50:00Z",
+        "operation": "remove"
+      }
+    ],
+    "swap_detour": [
+      {
+        "id": "pier-guide",
+        "dock": "pier-lane",
+        "entrance": "轮渡北门内侧",
+        "enabled": true,
+        "entrance_km": 0.1
+      },
+      {
+        "id": "market-guide",
+        "dock": "fishmarket",
+        "entrance": "鱼市东门停车棚",
+        "enabled": true,
+        "entrance_km": 0.2
+      },
+      {
+        "id": "invalid-5",
+        "dock": null,
+        "entrance": "轮渡北门内侧",
+        "enabled": true,
+        "entrance_km": 0.1
+      },
+      {
+        "id": "expired-feed-5",
+        "dock": "pier-lane",
+        "entrance": "轮渡北门内侧",
+        "enabled": true,
+        "entrance_km": 0.1,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-5",
+        "dock": "pier-lane",
+        "entrance": "轮渡北门内侧",
+        "enabled": true,
+        "entrance_km": 0.1
+      },
+      {
+        "id": "ambiguous-5",
+        "dock": "pier-lane",
+        "entrance": "轮渡北门内侧",
+        "enabled": true,
+        "entrance_km": 0.1,
+        "operation": "remove"
+      }
+    ]
+  },
+  "change": {
+    "channel": "battery_profiles",
+    "publication": {
+      "revision": "pier-pack-swap",
+      "effective": "2026-12-01T08:01:00Z",
+      "expected": "baseline",
+      "mode": "delta",
+      "rows": [
+        {
+          "id": "pier-gen4",
+          "dock": "pier-lane",
+          "family": "gen4",
+          "slots": 0,
+          "charge": 81,
+          "voltage": 48
+        }
+      ]
+    },
+    "rollback": {
+      "revision": "baseline",
+      "expected": "pier-pack-swap",
+      "effective": "2026-12-01T08:02:00Z"
+    },
+    "after": "2026-12-01T08:01:00Z",
+    "restored": "2026-12-01T08:02:00Z"
+  }
+}
